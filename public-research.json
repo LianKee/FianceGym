@@ -1,0 +1,145 @@
+{
+  "day": "2026-12-29",
+  "attempts": [],
+  "cards": {
+    "DRAM": {
+      "public": {
+        "code": "DRAM",
+        "name": "Roundhill Memory ETF",
+        "currency": "USD",
+        "price": 39.97,
+        "mean": 41.0395,
+        "session": "收盘",
+        "sources": [
+          {
+            "title": "近 20 个交易日均价与最新报价",
+            "url": "https://finance.yahoo.com/quote/DRAM/history/",
+            "publisher": "Yahoo Finance",
+            "time": 1798491600
+          },
+          {
+            "title": "This Memory Underdog Has Crushed MU, WDC, DRAM In 2026 — Wall Street Sees Another 140% Upside",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/memory-underdog-crushed-mu-wdc-061706670.html",
+            "publisher": "Stocktwits",
+            "time": 1798525026
+          },
+          {
+            "title": "Got $5,000? 1 Artificial Intelligence (AI) Memory ETF to Buy Hand Over Fist in 2027.",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/got-5-000-1-artificial-092902688.html",
+            "publisher": "Motley Fool",
+            "time": 1798018142
+          }
+        ]
+      }
+    },
+    "MSFT": {
+      "public": {
+        "code": "MSFT",
+        "name": "Microsoft",
+        "currency": "USD",
+        "price": 463.73,
+        "mean": 456.6315,
+        "session": "收盘",
+        "sources": [
+          {
+            "title": "近 20 个交易日均价与最新报价",
+            "url": "https://finance.yahoo.com/quote/MSFT/history/",
+            "publisher": "Yahoo Finance",
+            "time": 1798491601
+          },
+          {
+            "title": "Alphabet Has “Never Been This Cheap.” Its Cloud and TPU Growth Make That Hard to Justify",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/alphabet-never-cheap-cloud-tpu-105024992.html",
+            "publisher": "TIKR",
+            "time": 1798541424
+          },
+          {
+            "title": "“Anthropic Has Lost the Plot” Over a Hidden Claude Desktop Test, per Gary Marcus. Enterprise Buyers Will Notice",
+            "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-lost-plot-over-hidden-105019889.html",
+            "publisher": "TIKR",
+            "time": 1798541419
+          },
+          {
+            "title": "Alphabet vs. Microsoft: Here's the Better Artificial Intelligence (AI) Stock to Buy With $10,000 Right Now",
+            "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-vs-microsoft-heres-better-104302781.html",
+            "publisher": "Motley Fool",
+            "time": 1798540982
+          }
+        ]
+      }
+    },
+    "VOO": {
+      "public": {
+        "code": "VOO",
+        "name": "Vanguard S&P 500 ETF",
+        "currency": "USD",
+        "price": 679.22,
+        "mean": 664.201,
+        "session": "收盘",
+        "sources": [
+          {
+            "title": "近 20 个交易日均价与最新报价",
+            "url": "https://finance.yahoo.com/quote/VOO/history/",
+            "publisher": "Yahoo Finance",
+            "time": 1798491600
+          },
+          {
+            "title": "Why I’d Rather Buy VIG and VYM Than VOO and Chill For 2027",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/why-d-rather-buy-vig-090732254.html",
+            "publisher": "24/7 Wall St.",
+            "time": 1798535252
+          },
+          {
+            "title": "The Big Short Investor Steve Eisman Warns You Can Be Right About AI and Still Lose a Lot of Money",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-steve-eisman-000717771.html",
+            "publisher": "24/7 Wall St.",
+            "time": 1798502837
+          },
+          {
+            "title": "Is It Too Late to Buy VOO? History Has Good and Bad News for Investors.",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/too-buy-voo-history-good-234102821.html",
+            "publisher": "Motley Fool",
+            "time": 1798501262
+          }
+        ]
+      }
+    },
+    "00700": {
+      "public": {
+        "code": "00700",
+        "name": "腾讯控股",
+        "currency": "HKD",
+        "price": 348.2,
+        "mean": 347.52,
+        "session": "收盘",
+        "sources": [
+          {
+            "title": "近 20 个交易日均价与最新报价",
+            "url": "https://finance.yahoo.com/quote/0700.HK/history/",
+            "publisher": "Yahoo Finance",
+            "time": 1798531684
+          }
+        ]
+      }
+    },
+    "510300": {
+      "public": {
+        "code": "510300",
+        "name": "华泰柏瑞沪深300 ETF",
+        "currency": "CNY",
+        "price": 3.988,
+        "mean": 4.0649,
+        "session": "收盘",
+        "sources": [
+          {
+            "title": "近 20 个交易日均价与最新报价",
+            "url": "https://finance.yahoo.com/quote/510300.SS/history/",
+            "publisher": "Yahoo Finance",
+            "time": 1798527601
+          }
+        ]
+      }
+    }
+  },
+  "last": {}
+}
