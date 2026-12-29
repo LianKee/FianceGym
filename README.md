@@ -2,11 +2,11 @@
 
 ## 30 天低成本试运行
 
-[查看最新私人账本](https://github.com/LianKee/FianceGym/tree/paper-state) · [运行记录](https://github.com/LianKee/FianceGym/actions) · [给 Dot 的指令](DOT.md)
+[查看模拟账本](https://github.com/LianKee/FianceGym/tree/paper-state) · [运行记录](https://github.com/LianKee/FianceGym/actions) · [给 Dot 的指令](DOT.md)
 
-GitHub Actions 只在私有仓库 main 运行。北京时间每日 09:17、17:17、21:17（UTC 01:17、09:17、13:17）。GitHub 可能延迟调度。Actions Secrets 需要 NOTION_ROOT 与只读 NOTION_TOKEN。未配置时只更新行情，不成交。报告或行情请求失败时保留上次检查点。支持手动 Run workflow。流程不调用付费模型，不读 OPENAI_API_KEY。原有 Dot 需添加 [结构化研究指令](DOT.md)。
+GitHub Actions 仅在 LianKee/FianceGym 的 main 分支运行。公开时由 Actions 发布单文件看板至 GitHub Pages。北京时间每日 09:17、17:17、21:17（UTC 01:17、09:17、13:17）。GitHub 可能延迟调度。Actions Secrets 需要 NOTION_ROOT 与只读 NOTION_TOKEN。未配置时只更新行情，不成交。报告或行情请求失败时保留上次检查点。支持手动 Run workflow。流程不调用付费模型，不读 OPENAI_API_KEY。原有 Dot 需添加 [结构化研究指令](DOT.md)。
 
-独立分支 paper-state 保存精简账户、每日净值、成交及判断，不含 Notion 正文、链接和密钥。每次从上一次成功提交恢复，不补历史订单。切勿重建或公开该分支。启动满 30 天后停止更新，定时工作流仍会启动检查期限，请在 Actions 中停用。GitHub 的免费分钟与开销取决于账户其他用量。若仓库不是私有，任务将跳过。
+独立分支 paper-state 保存精简账户、每日净值、成交及判断，不含 Notion 正文、链接和密钥。每次从上一次成功提交恢复，不补历史订单。仓库公开后，所有分支和历史提交均可公开读取，请勿保存私人信息。启动满 30 天后停止更新，定时工作流仍会启动检查期限，请在 Actions 中停用。GitHub 的免费分钟与开销取决于账户其他用量。若仓库不是私有，任务将跳过。
 
 本地网页是独立沙盒，不会自动镜像 GitHub 账本。试运行期间以 paper-state 为准。
 ## 私人投研库

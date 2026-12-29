@@ -9,11 +9,11 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: private-paper-account
+  group: paper-account
   cancel-in-progress: false
 jobs:
   daily:
-    if: github.ref == 'refs/heads/main' && github.event.repository.private == true
+    if: github.ref == 'refs/heads/main' && github.repository == 'LianKee/FianceGym'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -33,7 +33,7 @@ jobs:
             echo "::warning::Notion secrets missing. Observation only."
           fi
           python3 -B trial.py account
-      - name: Save private checkpoint
+      - name: Save simulation checkpoint
         working-directory: account
         run: |
           git add -- account.json README.md dashboard.html overview.svg
@@ -44,3 +44,30 @@ jobs:
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Update paper portfolio"
           git push origin HEAD:paper-state
           cat README.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stage only the public dashboard
+        if: github.event.repository.private == false
+        run: |
+          mkdir site
+          test -f account/dashboard.html && test ! -L account/dashboard.html
+          cp account/dashboard.html site/index.html
+      - name: Upload GitHub Pages
+        if: github.event.repository.private == false
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  publish:
+    needs: daily
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
