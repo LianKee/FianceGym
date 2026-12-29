@@ -13,10 +13,11 @@ from analyst import NAMES, domain, news
 from market import BJ, UNIVERSE, snapshot
 from notion_sync import NoRedirect
 
-ENDPOINT = 'https://api.lkeap.cloud.tencent.com/plan/v3/chat/completions'
+ENDPOINT = 'https://tokenhub.tencentmaas.com/plan/v3/chat/completions'
 FIELDS = ('thesis', 'risk', 'trigger', 'gap')
 VIEWS = ('支持', '存疑', '反对')
 MAX_REQUESTS = 2
+WINDOW = 7*86400
 DEFAULT_MODEL = 'deepseek/deepseek-flash'
 
 
@@ -64,12 +65,26 @@ def parse(response,count):
     return {k:obj[k] for k in (*FIELDS,'view','refs')}
 
 
-def ask(public,model):
+def metering(response):
+    usage=response.get('usage') or {}
+    result={}
+    for key in ('prompt_tokens','completion_tokens','total_tokens'):
+        n=usage.get(key)
+        if type(n) is int and n>=0:
+            result[key]=n
+    if 'prompt_tokens' in result and 'completion_tokens' in result:
+        result.setdefault('total_tokens',result['prompt_tokens']+result['completion_tokens'])
+    return result
+
+
+def ask(public,model,event):
     req=Request(ENDPOINT,data=json.dumps(payload(public,model)).encode(),
                 headers={'Content-Type':'application/json',
                          'Authorization':'Bearer '+os.environ['TOKENPLAN_API_KEY']})
-    with build_opener(NoRedirect).open(req,timeout=70) as res:
-        return parse(json.load(res),len(public['sources']))
+    with build_opener(NoRedirect).open(req,timeout=45) as res:
+        response=json.load(res)
+        event.update(metering(response))
+        return parse(response,len(public['sources']))
 
 
 def refresh(state,book,quotes,now,model='',search=news,generate=ask):
@@ -82,24 +97,36 @@ def refresh(state,book,quotes,now,model='',search=news,generate=ask):
         return (c not in book['positions'],c not in book['pending'],c not in book.get('views',{}),
                 last.get(c,''))
     for code in sorted(UNIVERSE,key=priority):
-        if cards.get(code,{}).get('report'):
-            continue
         try:
             public=evidence(code,quotes.get(code),now,search)
         except Exception:
             continue
         if not public:
             continue
-        card=cards[code]=dict(public=public)
-        if not model or len(state['attempts'])>=MAX_REQUESTS or code in state['attempts']:
+        previous=cards.get(code,{})
+        if previous.get('report') and previous['public']==public:
             continue
+        if not previous.get('report'):
+            cards[code]=dict(public=public)
+        if not model:
+            continue
+        unlimited=now < state.get('started',now)+WINDOW
+        if not unlimited and (len(state['attempts'])>=MAX_REQUESTS or code in state['attempts']):
+            continue
+        state.setdefault('started',now)
         state['attempts'].append(code)
         last[code]=day
+        event=dict(time=now,code=code,ok=False)
+        state.setdefault('usage',[]).append(event)
         try:
-            card['report']=generate(public,model)
-            card['model']=model
+            report=generate(public,model,event)
+            cards[code]=dict(public=public,report=report,model=model)
+            event['ok']=True
         except Exception as exc:
-            print('Research unavailable',code,type(exc).__name__,getattr(exc,'code',''))
+            status=getattr(exc,'code',None)
+            print('Research unavailable',code,type(exc).__name__,status)
+            if status in (401,403,429):
+                break
     return state
 
 
@@ -126,10 +153,32 @@ def render(state):
 
 
 def configured_model():
-    model=os.getenv('TOKENPLAN_MODEL','').strip() or DEFAULT_MODEL
-    if not os.getenv('TOKENPLAN_API_KEY') or os.getenv('TOKENPLAN_AUTOMATION')!='allowed':
+    if not os.getenv('TOKENPLAN_API_KEY') or os.getenv('TOKENPLAN_AUTOMATION','allowed')!='allowed':
         return ''
-    return model if re.fullmatch(r'[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)?',model) and len(model)<=100 else ''
+    return DEFAULT_MODEL
+
+
+def budget(state):
+    start=state.get('started')
+    if not start:
+        return 'No Tencent requests recorded.'
+    end=start+WINDOW
+    rows=['## 腾讯云 · '+DEFAULT_MODEL,
+          f"北京时间 {datetime.fromtimestamp(start,BJ):%Y-%m-%d %H:%M} 至 {datetime.fromtimestamp(end,BJ):%Y-%m-%d %H:%M}",
+          '', '日期 | 请求 | 有效报告 | 输入 | 输出 | 总 token | 缺少用量',
+          '---|---:|---:|---:|---:|---:|---:']
+    days={}
+    sample=[]
+    for e in state.get('usage',[]):
+        if start<=e['time']<end:
+            sample.append(e)
+            days.setdefault(str(datetime.fromtimestamp(e['time'],BJ).date()),[]).append(e)
+    for day,events in [*days.items(),('累计',sample)]:
+        totals=[sum(e.get(k,0) for e in events) for k in ('prompt_tokens','completion_tokens','total_tokens')]
+        values=[day,len(events),sum(e['ok'] for e in events),*totals,sum('total_tokens' not in e for e in events)]
+        rows.append(' | '.join(map(str,values)))
+    rows.append('\n仅统计接口返回的用量，未返回的数据不计入总数。具体费用以腾讯云账单为准。')
+    return '\n'.join(rows)+'\n'
 
 
 def main(folder):
@@ -140,10 +189,14 @@ def main(folder):
     path=folder/'public-research.json'
     state=json.loads(path.read_text()) if path.exists() else {}
     model=configured_model()
+    if not model:
+        print('::warning::Tencent model disabled or TOKENPLAN_API_KEY unavailable')
     quotes,_=snapshot()
     book=dict(checkpoint['book'],views=checkpoint.get('views',{}))
     refresh(state,book,quotes,int(time.time()),model)
     path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n')
+    if state.get('started'):
+        (folder/'usage.md').write_text(budget(state))
     print('Evidence cards:',len(state['cards']),'Model responses:',sum('report' in c for c in state['cards'].values()))
 
 

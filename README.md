@@ -37,12 +37,13 @@ GitHub Actions 仅在 LianKee/FianceGym 的 main 分支运行。公开时由 Act
 
 ## 腾讯云 Token Plan 独立研究
 
-默认仅运行公开资料收集。09:17、17:17、21:17 的评估任务、手动取消 quotes_only 和工作流文件更新会刷新研究。报价刷新不调用模型。Pages 的“主动投研”展示最新研究日期、采样价格、相关新闻、独立意见（若有）。超过 24 小时的行情不用于生成新研究。新闻按 Yahoo Finance 的代码标签匹配，相关性可能有限。系统不读取新闻全文，不验证新闻说法，不具备原生网页搜索能力。报告单独展示，不改变 Dot 或下单规则。
+配置密钥后自动运行独立投研。09:17、17:17、21:17 的评估任务、手动取消 quotes_only 和工作流文件更新会刷新研究。报价刷新不调用模型。Pages 的“主动投研”展示最新研究日期、采样价格、相关新闻、独立意见（若有）。超过 24 小时的行情不用于生成新研究。新闻按 Yahoo Finance 的代码标签匹配，相关性可能有限。系统不读取新闻全文，不验证新闻说法，不具备原生网页搜索能力。报告单独展示，不改变 Dot 或下单规则。
 
-使用前请核实你的腾讯云套餐允许 GitHub Actions 定时后台调用，且兼容固定地址 https://api.lkeap.cloud.tencent.com/plan/v3/chat/completions 。若仅允许交互式客户端，请保持关闭。密钥只供 Actions 服务端使用。仓库与 Pages 公开，切勿在提交、日志或网页中放入密钥。不要将不可信改动合并到 main。
+使用前请核实你的腾讯云套餐允许 GitHub Actions 定时后台调用，且兼容固定地址 https://tokenhub.tencentmaas.com/plan/v3/chat/completions 。若仅允许交互式客户端，请保持关闭。密钥只供 Actions 服务端使用。仓库与 Pages 公开，切勿在提交、日志或网页中放入密钥。不要将不可信改动合并到 main。
 
 - 在 Settings → Secrets and variables → Actions → Secrets 添加 TOKENPLAN_API_KEY。
-- 默认使用 deepseek/deepseek-flash，可选在同一位置的 Variables 设置 TOKENPLAN_MODEL 覆盖。仅在确认授权后设置 TOKENPLAN_AUTOMATION 为 allowed。移除该开关即可暂停。不会自动切换到按量计费接口。
+- 固定使用 deepseek/deepseek-flash。设置 TOKENPLAN_AUTOMATION 为 off 可随时关闭。不会切换到按量计费接口。
 - 发送公开标的代码和名称、价格、均价、报价时间、媒体标题及链接。不传 Notion 正文、账户资金和持仓数量。生成的研究结论、时间和来源将公开保存在 paper-state 的 public-research.json 及历史提交中。
-- 每个北京时间自然日按持仓、待确认订单、近期研究和轮换顺序最多尝试两个标的。每标的每日最多一次。失败计入限额，依据上一次成功推送的账本计数，若任务在保存前中断则可能再次请求。不要与供应商的账单硬限额混淆。
+- 从首次请求起连续 168 小时取消每日上限。研究轮次按持仓、待确认订单、近期研究和轮换顺序处理有新资料的标的。同日完全相同且已成功的材料复用，不做重复推理。小时行情刷新不调用模型。试用结束恢复每日两次上限，跨界当日已用次数计入上限。失败计入请求，若任务在保存前中断则可能少记。
+- [7 天预算记录](https://github.com/LianKee/FianceGym/blob/paper-state/usage.md) 和研究卡片同属公开数据。报告区分请求、通过解析的报告、输入输出 token 及用量缺失数。7 天跨越的首尾自然日为部分样本。费用以套餐实际结算为准。
 - 只有模型输出完整且来源编号合法时展示模型判断，编号合法不代表结论正确。模型失败时保留公开资料。没有有效卡片时不会代替 Dot 入场判断。

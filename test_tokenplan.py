@@ -25,14 +25,14 @@ class TokenPlanTest(TestCase):
 
     def test_limits_and_privacy(self):
         calls=[]
-        def generate(data,model):
+        def generate(data,model,event):
             calls.append(data['code'])
             self.assertNotIn('123456',json.dumps(payload(data,model)))
             self.assertNotIn('positions',data)
             if len(calls)==1:
                 raise TimeoutError()
             return self.report
-        state={}
+        state={'started':self.now-7*86400}
         for model in ('','example','example'):
             refresh(state,self.book,self.quotes,self.now,model,lambda *_:[],generate)
         self.assertEqual(calls,['00700','VOO'])
@@ -43,10 +43,26 @@ class TokenPlanTest(TestCase):
         data=refresh({},self.book,self.quotes,self.now+86401,'example',lambda *_:[],lambda *_:self.fail())
         self.assertFalse(data['cards'])
 
-    def test_default_model_requires_opt_in(self):
+    def test_default_model_and_switch(self):
         from unittest.mock import patch
         from tokenplan import configured_model
-        with patch.dict('os.environ',{'TOKENPLAN_API_KEY':'test','TOKENPLAN_MODEL':''},clear=True):
+        with patch.dict('os.environ',{'TOKENPLAN_API_KEY':'test','TOKENPLAN_AUTOMATION':'off'},clear=True):
             self.assertEqual(configured_model(),'')
             with patch.dict('os.environ',{'TOKENPLAN_AUTOMATION':'allowed'}):
                 self.assertEqual(configured_model(),'deepseek/deepseek-flash')
+
+    def test_seven_day_sample(self):
+        from tokenplan import budget, metering, WINDOW
+        state={}
+        def generate(public,model,event):
+            event.update(metering(dict(usage=dict(prompt_tokens=30,completion_tokens=20))))
+            return self.report
+        for t in (self.now,self.now+1,self.now+WINDOW-1,self.now+WINDOW):
+            quotes={k:dict(q,stamp=t if t!=self.now+1 else self.now) for k,q in self.quotes.items()}
+            refresh(state,self.book,quotes,t,'test',lambda *_:[],generate)
+        self.assertEqual(len(state['usage']),10)
+        self.assertIn('累计 | 10 | 10 | 300 | 200 | 500 | 0',budget(state))
+        later=self.now+WINDOW+86400
+        refresh(state,self.book,{k:dict(q,stamp=later) for k,q in self.quotes.items()},
+                later,'test',lambda *_:[],generate)
+        self.assertEqual(len(state['usage']),12)
