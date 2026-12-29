@@ -38,6 +38,8 @@ class Trial(unittest.TestCase):
             self.assertEqual(cycle(folder,self.now,self.data,q,{}),'saved')
             saved=path.read_bytes()
             self.assertNotIn(b'PRIVATE',saved)
+            for filename in ['overview.svg','dashboard.html','README.md']:
+                self.assertNotIn('PRIVATE',(folder/filename).read_text())
             self.assertEqual(cycle(folder,self.now,self.data,q,{}),'duplicate')
             self.assertEqual(cycle(folder,self.now+30*86400,self.data,q,{}),'expired')
             self.assertEqual(saved,path.read_bytes())

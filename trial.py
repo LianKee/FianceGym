@@ -7,6 +7,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from dashboard import write_dashboard
 from dot import studies
 from ledger import advance
 from market import BJ, snapshot
@@ -57,7 +58,8 @@ def cycle(folder, now, data, quotes, errors):
     day = str(stamp.date())
     checkpoint['history'][day] = dict(nav=b['nav'],cash=b['cash'],fills=len(b['fills']))
     mode = 'Dot 已同步' if data['ready'] else '仅观察 · 缺少 Notion 配置，暂停交易'
-    lines = ['# FianceGym · 30 天模拟账户',f'北京时间 {stamp:%Y-%m-%d %H:%M} · {mode}',
+    write_dashboard(folder,b,checkpoint['history'],stamp,mode)
+    lines = ['![FianceGym 模拟账户净值](overview.svg)\n\n[下载交互看板（HTML）](https://github.com/LianKee/FianceGym/raw/refs/heads/paper-state/dashboard.html) · 下载后用浏览器打开，查看该次快照。',f'北京时间 {stamp:%Y-%m-%d %H:%M} · {mode}',
              f"现金 ¥{b['cash']:,.2f} · 总资产 {b['nav'] if b['nav'] else '估值暂停'} · 累计成交 {len(b['fills'])} 笔",
              '代码 | 最新价 | 持仓 | 当日研究 | 判断 | 原因','---|---|---|---|---|---']
     for r in b['rows']:

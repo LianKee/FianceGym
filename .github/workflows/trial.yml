@@ -36,7 +36,7 @@ jobs:
       - name: Save private checkpoint
         working-directory: account
         run: |
-          git add -- account.json README.md
+          git add -- account.json README.md dashboard.html overview.svg
           if git diff --cached --quiet; then
             echo "No change or trial expired."
             exit 0
