@@ -66,3 +66,8 @@ class TokenPlanTest(TestCase):
         refresh(state,self.book,{k:dict(q,stamp=later) for k,q in self.quotes.items()},
                 later,'test',lambda *_:[],generate)
         self.assertEqual(len(state['usage']),12)
+
+    def test_wrapped_json(self):
+        raw='<think>internal</think>\n```JSON\n'+json.dumps(self.report)+'\n```'
+        report=parse(dict(choices=[dict(finish_reason='stop',message=dict(content=raw))]),1)
+        self.assertEqual(report,self.report)

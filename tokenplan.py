@@ -43,6 +43,10 @@ def payload(public,model):
               '仅输出一个 JSON 对象。view 为支持、存疑或反对，指对未来3至12个月持有逻辑的评价。'
               'thesis 写证据如何影响判断，risk 写最强反证，trigger 写可验证的复查条件和期限，'
               'gap 写仍需查找的一手资料。每项限120字。refs 为实际使用的来源编号数组，从1开始。')
+    prompt += ('严格按下列格式返回标准 JSON，不要输出思考过程、Markdown 或额外解释。'
+               '即使只有一条行情数据也需填写全部字段，refs 仅填 [1]。'
+               '{"view":"存疑","thesis":"持有逻辑","risk":"反面证据","trigger":"验证条件",'
+               '"gap":"资料缺口","refs":[1]}')
     return dict(model=model,stream=False,max_tokens=2400,messages=[
         dict(role='system',content=prompt),
         dict(role='user',content=json.dumps(public,ensure_ascii=False))])
@@ -53,7 +57,9 @@ def parse(response,count):
     if choice['finish_reason']!='stop':
         raise ValueError('Incomplete output')
     text=choice['message']['content'].strip()
-    obj=json.loads(text.removeprefix('```json').removesuffix('```').strip())
+    text = re.sub(r'^<think>.*?</think>', '', text, flags=re.S).strip()
+    fenced = re.fullmatch(r'```(?:json)?\s*(.*?)\s*```', text, flags=re.I|re.S)
+    obj=json.loads(fenced[1] if fenced else text)
     if obj['view'] not in VIEWS or not all(
         isinstance(obj[k],str) and 0<len(obj[k].strip())<=240
         and not re.search(r'https?://|www\.',obj[k],re.I) for k in FIELDS):
