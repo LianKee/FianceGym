@@ -35,6 +35,14 @@ jobs:
       - name: Refresh prices without trading
         if: inputs.quotes_only || github.event_name == 'schedule' && github.event.schedule != '17 1,9,13 * * *'
         run: python3 -B trial.py account --quotes-only
+      - name: Collect public research and optional Tencent second opinions
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.quotes_only == false) || github.event.schedule == '17 1,9,13 * * *'
+        continue-on-error: true
+        env:
+          TOKENPLAN_API_KEY: ${{ secrets.TOKENPLAN_API_KEY }}
+          TOKENPLAN_MODEL: ${{ vars.TOKENPLAN_MODEL }}
+          TOKENPLAN_AUTOMATION: ${{ vars.TOKENPLAN_AUTOMATION }}
+        run: python3 -B tokenplan.py account
       - name: Evaluate the portfolio
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.quotes_only == false) || github.event.schedule == '17 1,9,13 * * *'
         env:
@@ -48,6 +56,7 @@ jobs:
       - name: Save simulation checkpoint
         working-directory: account
         run: |
+          if [[ -f public-research.json ]]; then git add -- public-research.json; fi
           git add -- account.json README.md dashboard.html overview.svg
           if git diff --cached --quiet; then
             echo "No change or trial expired."

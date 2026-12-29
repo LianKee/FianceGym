@@ -2,7 +2,9 @@
 from datetime import datetime
 from html import escape
 from market import BJ
+import json
 from analyst import NAMES
+from tokenplan import render
 
 
 def money(value):
@@ -40,6 +42,13 @@ def overview(book, history, stamp):
 
 
 def write_dashboard(folder,book,history,stamp,mode):
+    extra = ''
+    path = folder/'public-research.json'
+    if path.is_file():
+        try:
+            extra = render(json.loads(path.read_text()))
+        except (ValueError, TypeError, KeyError, OSError, OverflowError):
+            extra = '<p>独立研究暂不可用</p>'
     svg=overview(book,history,stamp)
     (folder/'overview.svg').write_text(svg)
     cards=[]
@@ -73,7 +82,7 @@ section{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
 section div{border:1px solid #dce5eb;border-radius:12px;background:white;color:#526675;padding:12px 15px;font-size:13px}
 section strong{display:block;color:#10283e;min-width:0;font-size:22px}
 summary b{font-size:13px;background:#e4f5f0;padding:2px 10px;border-radius:12px}
-details[open]{box-shadow:inset 3px 0 #168773}details p{font-size:14px}
+details[open]{box-shadow:inset 3px 0 #168773}details p{font-size:14px;overflow-wrap:anywhere}
 h2{font-size:19px;margin:22px 0 8px}@media(max-width:520px){strong{min-width:100%}}
 </style>"""
     today = sum(datetime.fromtimestamp(f['time'],BJ).date()==stamp.date() for f in book['fills'])
@@ -82,7 +91,7 @@ h2{font-size:19px;margin:22px 0 8px}@media(max-width:520px){strong{min-width:100
 <div>投资仓位<strong>{allocation}</strong></div><div>持仓标的<strong>{len(book['positions'])}</strong></div>
 <div>今日成交<strong>{today} / 5</strong></div></section><p>{escape(mode)}　·　定时更新 · 延迟行情　<a href="https://github.com/LianKee/FianceGym/blob/paper-state/README.md">查看账本 ↗</a></p>
 <h2>市场与决策</h2><small>涨跌幅相对前收盘价，点击标的查看报价时间和最近判断。仅供学习，所有交易均为模拟。</small>
-{''.join(cards)}<h2>交易记录</h2>{fills or '暂无成交'}
+{''.join(cards)}{extra}<h2>交易记录</h2>{fills or '暂无成交'}
 <details><summary>每日净值</summary>{days}</details><small>北京时间每小时第 17 分钟刷新行情，工作日 09:52、21:52、22:52 加更。09:17、17:17、21:17 评估交易。行情与发布可能延迟。
 <a href="https://github.com/LianKee/FianceGym/actions/workflows/trial.yml">运行状态 ↗</a></small></html>"""
     (folder/'dashboard.html').write_text(html)
