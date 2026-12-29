@@ -76,6 +76,12 @@ def microsoft(raw, today):
            f'同期经营现金流 {cur[2]/1e8:.1f} 亿美元，购建固定资产支出 {cur[3]/1e8:.1f} 亿美元，同比 {cur[3]/prev[3]-1:+.1%}',
            f'同期自由现金流（经营现金流减购建支出）{(cur[2]-cur[3])/1e8:.1f} 亿美元，上年同期 {(prev[2]-prev[3])/1e8:.1f} 亿美元',
            f'近 12 月净利率 {net/rev:.1%}，自由现金流率 {(cash-capex)/rev:.1%}，估算稀释 EPS {eps:.2f} 美元']
+    # Compare the next fiscal YTD report with the same span a year earlier.
+    next_base={9:(prior,date(prior.year,12,31)),12:(prior,date(start.year,3,31)),
+               3:(prior,date(start.year,6,30)),6:(start,date(start.year,9,30))}[end.month]
+    if next_base in complete:
+        _,_,base_cash,base_capex,_=values(*next_base)
+        facts.append(f'下一期财年累计同比基准 {next_base[0]} 至 {next_base[1]}：自由现金流 {(base_cash-base_capex)/1e8:.2f} 亿美元，购建支出 {base_capex/1e8:.2f} 亿美元')
     item=source(MS,'SEC · 微软 10-Q / 10-K',end,facts)
     item.update(eps=round(eps,3),filed=periods[start,end][fields[0]]['filed'])
     return item

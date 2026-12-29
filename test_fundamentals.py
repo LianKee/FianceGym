@@ -20,6 +20,7 @@ class Fundamentals(unittest.TestCase):
         item=f.disclosure('MSFT',date(2026,12,1),383,offline)
         self.assertIn('存档',item['status'])
         self.assertIn('20.0 倍',item['facts'][-1])
+        self.assertIn("315.45 亿美元",item["facts"][-2])
 
     def test_tencent(self):
         text="""700 (HKD counter) THREE AND NINE MONTHS ENDED 30 SEPTEMBER 2026
