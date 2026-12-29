@@ -49,10 +49,12 @@ def write_dashboard(folder,book,history,stamp,mode):
         price=q['price']
         mean=q.get('mean')
         difference=f'{price/mean-1:+.2%}' if mean else '—'
+        prev=q.get('previous')
+        change=f'{price/prev-1:+.2%}' if prev else '—'
         qty=book['positions'].get(code,{}).get('qty',0)
         view=row['study'].get('result',{}).get('view','待补充')
         cards.append(f"""<details><summary><strong>{code}　{escape(NAMES[code])}</strong>
-<span>{price} {row['currency']}</span><b>{escape(row['action'])}</b></summary>
+<span>{price} {row['currency']}　{change}</span><b>{escape(row['action'])}</b></summary>
 <p>{escape(row['reason'])}</p>
 <p>当日研究 {escape(view)}　·　持仓 {qty}　·　偏离前 20 日均价 {difference}</p>
 <small>报价时间 {datetime.fromtimestamp(q['stamp'],BJ):%m-%d %H:%M} 北京时间</small></details>""")
@@ -79,8 +81,8 @@ h2{font-size:19px;margin:22px 0 8px}@media(max-width:520px){strong{min-width:100
     html+=svg+f"""<section>
 <div>投资仓位<strong>{allocation}</strong></div><div>持仓标的<strong>{len(book['positions'])}</strong></div>
 <div>今日成交<strong>{today} / 5</strong></div></section><p>{escape(mode)}　·　定时更新 · 延迟行情　<a href="https://github.com/LianKee/FianceGym/blob/paper-state/README.md">查看账本 ↗</a></p>
-<h2>市场与决策</h2><small>点击标的展开判断依据。仅供学习，所有交易均为模拟。</small>
+<h2>市场与决策</h2><small>涨跌幅相对前收盘价，点击标的查看报价时间和最近判断。仅供学习，所有交易均为模拟。</small>
 {''.join(cards)}<h2>交易记录</h2>{fills or '暂无成交'}
-<details><summary>每日净值</summary>{days}</details><small>北京时间 09:17、17:17、21:17 计划更新，可能延迟。
+<details><summary>每日净值</summary>{days}</details><small>北京时间每小时第 17 分钟刷新行情，工作日 09:52、21:52、22:52 加更。09:17、17:17、21:17 评估交易。行情与发布可能延迟。
 <a href="https://github.com/LianKee/FianceGym/actions/workflows/trial.yml">运行状态 ↗</a></small></html>"""
     (folder/'dashboard.html').write_text(html)

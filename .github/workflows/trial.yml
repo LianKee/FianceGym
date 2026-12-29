@@ -1,11 +1,19 @@
 name: FianceGym trial
 on:
   workflow_dispatch:
+    inputs:
+      quotes_only:
+        description: Refresh quotes without trading
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths: ['.github/workflows/trial.yml']
   schedule:
+    # UTC. Preserve the original decision slots, add quote-only refreshes.
     - cron: '17 1,9,13 * * *'
+    - cron: '17 0,2-8,10-12,14-23 * * *'
+    - cron: '52 1,13,14 * * 1-5'
 permissions:
   contents: write
 concurrency:
@@ -24,7 +32,11 @@ jobs:
         with:
           ref: paper-state
           path: account
+      - name: Refresh prices without trading
+        if: inputs.quotes_only || github.event_name == 'schedule' && github.event.schedule != '17 1,9,13 * * *'
+        run: python3 -B trial.py account --quotes-only
       - name: Evaluate the portfolio
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.quotes_only == false) || github.event.schedule == '17 1,9,13 * * *'
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_ROOT: ${{ secrets.NOTION_ROOT }}

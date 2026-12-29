@@ -4,7 +4,7 @@
 
 [查看模拟账本](https://github.com/LianKee/FianceGym/tree/paper-state) · [运行记录](https://github.com/LianKee/FianceGym/actions) · [给 Dot 的指令](DOT.md)
 
-GitHub Actions 仅在 LianKee/FianceGym 的 main 分支运行。公开时由 Actions 发布单文件看板至 GitHub Pages。北京时间每日 09:17、17:17、21:17（UTC 01:17、09:17、13:17）。GitHub 可能延迟调度。Actions Secrets 需要 NOTION_ROOT 与只读 NOTION_TOKEN。未配置时只更新行情，不成交。报告或行情请求失败时保留上次检查点。支持手动 Run workflow。流程不调用付费模型，不读 OPENAI_API_KEY。原有 Dot 需添加 [结构化研究指令](DOT.md)。
+GitHub Actions 仅在 LianKee/FianceGym 的 main 分支运行。公开时由 Actions 发布单文件看板至 GitHub Pages。北京时间每小时第 17 分钟刷新，周一至周五 09:52、21:52、22:52 追加报价，覆盖港股和美股夏冬令时开盘后的延迟行情。每日 09:17、17:17、21:17（UTC 01:17、09:17、13:17）执行原有评估。其他定时轮次仅更新报价、汇率及估值，沿用最近判断，不读取 Notion、不改变订单或交易。休市时可能沿用上一交易日价格。GitHub 可能延迟调度。Actions Secrets 需要 NOTION_ROOT 与只读 NOTION_TOKEN。未配置时只更新行情，不成交。报告或行情请求失败时保留上次检查点。手动 Run workflow 默认仅更新行情，取消勾选才评估交易。流程不调用付费模型，不读 OPENAI_API_KEY。原有 Dot 需添加 [结构化研究指令](DOT.md)。
 
 独立分支 paper-state 保存精简账户、每日净值、成交及判断，不含 Notion 正文、链接和密钥。每次从上一次成功提交恢复，不补历史订单。仓库公开后，所有分支和历史提交均可公开读取，请勿保存私人信息。启动满 30 天后停止更新，定时工作流仍会启动检查期限，请在 Actions 中停用。GitHub 的免费分钟与开销取决于账户其他用量。若仓库不是私有，任务将跳过。
 

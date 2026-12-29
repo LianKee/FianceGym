@@ -78,3 +78,17 @@ class MarketTest(unittest.TestCase):
         self.feed['studies']['DRAM']['result']['view']='支持'
         self.feed['reports'][0]['direction']='双向'
         self.assertFalse(self.cycle(T+2*DAY)['pending'])
+
+    def test_hourly_refresh_preserves_orders_and_fills(self):
+        import copy
+        from ledger import advance
+        b = self.cycle(T)
+        self.assertIn('DRAM', b['pending'])
+        original = copy.deepcopy(b)
+        t = T + DAY
+        quotes = dict(DRAM=sample(t,103),USD=dict(stamp=t,price=7.2))
+        advance(b,quotes,{},self.feed,t+3600,quotes_only=True)
+        for k in ('peak','cash','pending','positions','log','fills'):
+            self.assertEqual(b[k],original[k])
+        self.assertEqual(b['fx']['USD'],7.2)
+        self.assertEqual(b['rows'][0]['quote']['price'],103)

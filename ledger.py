@@ -58,7 +58,7 @@ def execute(book, code, side, price, fx, nav, now):
     return '已模拟成交'
 
 
-def advance(b, quotes, failures, feed, now):
+def advance(b, quotes, failures, feed, now, *, quotes_only=False):
     fx = rates(quotes,now)
     positions = b['positions']
     def available(code):
@@ -71,7 +71,7 @@ def advance(b, quotes, failures, feed, now):
         return round(b['cash']+sum(p['qty']*quotes[c]['price']*fx[UNIVERSE[c][1]]
                                     for c,p in positions.items()),2)
     nav = equity()
-    if nav:
+    if nav and not quotes_only:
         b['peak'] = max(nav,b['peak'])
     rows = []
     for code in sorted(UNIVERSE,key=lambda c:c not in positions):
@@ -89,6 +89,13 @@ def advance(b, quotes, failures, feed, now):
         study = feed.get('studies',{}).get(code,{})
         row['study'] = {k:v for k,v in study.items() if k!='news'}
         rows.append(row)
+        if quotes_only:
+            previous = next((r for r in b['log'] if r['code']==code), None)
+            if previous:
+                row.update(action=previous['action'], reason=previous['reason'])
+            else:
+                row.update(action='待评估', reason='本轮仅更新行情')
+            continue
         pending = b['pending'].get(code)
         if pending and now-pending['time'] > 4*86400:
             del b['pending'][code]
@@ -119,10 +126,12 @@ def advance(b, quotes, failures, feed, now):
                 b['pending'].setdefault(code,dict(time=now,day=q['day'],side=side,reason=reason,sources=reports,study=row["study"]))
                 row['action'] = '等待下一收盘确认 · '+side
     day = str(datetime.fromtimestamp(now,BJ).date())
-    for row in rows:
-        entry = dict(day=day,**row)
-        if entry not in b['log'][:10]:
-            b['log'].insert(0,entry)
+    if not quotes_only:
+        for row in rows:
+            entry = dict(day=day,**row)
+            previous = next((r for r in b['log'] if r['code']==row['code']), None)
+            if entry != previous:
+                b['log'].insert(0,entry)
     b.update(news={k:c.get("news") for k,c in feed.get("studies",{}).items()},rows=rows,fx=fx,errors=failures,updated=now,nav=equity(),
              fxQuotes={k:quotes[k] for k in ('USD','HKD','HKDCNY') if k in quotes})
 

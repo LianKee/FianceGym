@@ -40,7 +40,7 @@ def clean(b):
     return ledger
 
 
-def cycle(folder, now, data, quotes, errors):
+def cycle(folder, now, data, quotes, errors, *, quotes_only=False):
     path = folder/'account.json'
     checkpoint = json.loads(path.read_text())
     if checkpoint['version'] != 1:
@@ -52,12 +52,23 @@ def cycle(folder, now, data, quotes, errors):
         return 'duplicate'
     if errors or not all(c in quotes for c in ('DRAM','MSFT','VOO','00700','510300','USD','HKD','HKDCNY')):
         raise ValueError('Incomplete market snapshot')
-    advance(b,quotes,errors,data,now)
-    checkpoint['book'] = clean(b)
     stamp = datetime.fromtimestamp(now,BJ)
     day = str(stamp.date())
+    if quotes_only:
+        data = dict(ready=False, reports=[], assets={}, studies={})
+        if checkpoint.get('review_day') == day:
+            data['studies'] = {c:dict(result=dict(view=v)) for c,v in checkpoint.get('views',{}).items()}
+    else:
+        checkpoint['review_day'] = day
+        checkpoint['review_time'] = now
+        checkpoint['views'] = {c:card['result']['view'] for c,card in data['studies'].items() if 'result' in card}
+    advance(b,quotes,errors,data,now,quotes_only=quotes_only)
+    checkpoint['book'] = clean(b)
     checkpoint['history'][day] = dict(nav=b['nav'],cash=b['cash'],fills=len(b['fills']))
     mode = 'Dot 已同步' if data['ready'] else '仅观察 · 缺少 Notion 配置，暂停交易'
+    if quotes_only:
+        last = checkpoint.get('review_time')
+        mode = '仅刷新行情 · ' + (f"上次评估 {datetime.fromtimestamp(last,BJ):%m-%d %H:%M}" if last else '沿用上次判断')
     write_dashboard(folder,b,checkpoint['history'],stamp,mode)
     lines = ['![FianceGym 模拟账户净值](overview.svg)\n\n[下载交互看板（HTML）](https://github.com/LianKee/FianceGym/raw/refs/heads/paper-state/dashboard.html) · 下载后用浏览器打开，查看该次快照。',f'北京时间 {stamp:%Y-%m-%d %H:%M} · {mode}',
              f"现金 ¥{b['cash']:,.2f} · 总资产 {b['nav'] if b['nav'] else '估值暂停'} · 累计成交 {len(b['fills'])} 笔",
@@ -81,21 +92,23 @@ def cycle(folder, now, data, quotes, errors):
     return 'saved'
 
 
-def run(folder):
+def run(folder, *, quotes_only=False):
     checkpoint = json.loads((folder/'account.json').read_text())
     if time.time() >= checkpoint['start']+30*86400:
         return 'expired'
     root = os.getenv('NOTION_ROOT','').strip()
-    if root and os.getenv('NOTION_TOKEN'):
+    if not quotes_only and root and os.getenv('NOTION_TOKEN'):
         data = load_reports(root)
     else:
         data = dict(ready=False,reports=[],assets={},studies={})
     quotes, errors = snapshot()
-    return cycle(folder,int(time.time()),data,quotes,errors)
+    return cycle(folder,int(time.time()),data,quotes,errors,quotes_only=quotes_only)
 
 
 if __name__ == '__main__':
     try:
-        print(run(Path(sys.argv[1])))
+        if sys.argv[2:] not in ([], ['--quotes-only']):
+            raise ValueError('Unknown mode')
+        print(run(Path(sys.argv[1]),quotes_only=bool(sys.argv[2:])))
     except Exception as exc:
         sys.exit('Trial paused, checkpoint retained: '+type(exc).__name__+' '+str(getattr(exc,'code','')))
