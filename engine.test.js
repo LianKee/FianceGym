@@ -1,0 +1,17 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const {replay,ideas}=require('./engine')
+test('next session, cash, exits and observation',()=>{
+ assert.equal(replay(0).cash,500000)
+ assert.equal(replay(1).units[0],20000)
+ assert.equal(replay(10).units[3],0)
+ assert.equal(replay(24).units[2],0)
+ assert.deepEqual(replay(60).units,[10000,20,0,6])
+ assert.equal(replay(60).orders.length,ideas.filter(x=>x[2]).length)
+})
+test('five fills per day, position limits, no shorts, board lots',()=>{
+ const result=replay(1,Array(6).fill([0,0,100]))
+ assert.equal(result.history[1].fills,5)
+ assert.equal(result.units[0],500)
+ for(const n of [1,-100,40000])assert.ok(replay(1,[[0,0,n]]).orders[0].blocked)
+})

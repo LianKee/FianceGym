@@ -1,0 +1,30 @@
+[Unit]
+Description=FianceGym private research and paper trading
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=fiancegym
+Group=fiancegym
+WorkingDirectory=/opt/fiancegym/current
+EnvironmentFile=/etc/fiancegym.env
+Environment=FIANCE_DATA=/var/lib/fiancegym
+StateDirectory=fiancegym
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 -Bu research.py
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
