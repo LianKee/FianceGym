@@ -42,3 +42,11 @@ class TokenPlanTest(TestCase):
     def test_stale_quotes(self):
         data=refresh({},self.book,self.quotes,self.now+86401,'example',lambda *_:[],lambda *_:self.fail())
         self.assertFalse(data['cards'])
+
+    def test_default_model_requires_opt_in(self):
+        from unittest.mock import patch
+        from tokenplan import configured_model
+        with patch.dict('os.environ',{'TOKENPLAN_API_KEY':'test','TOKENPLAN_MODEL':''},clear=True):
+            self.assertEqual(configured_model(),'')
+            with patch.dict('os.environ',{'TOKENPLAN_AUTOMATION':'allowed'}):
+                self.assertEqual(configured_model(),'deepseek/deepseek-flash')

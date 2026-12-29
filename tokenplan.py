@@ -17,6 +17,7 @@ ENDPOINT = 'https://api.lkeap.cloud.tencent.com/plan/v3/chat/completions'
 FIELDS = ('thesis', 'risk', 'trigger', 'gap')
 VIEWS = ('支持', '存疑', '反对')
 MAX_REQUESTS = 2
+DEFAULT_MODEL = 'deepseek/deepseek-flash'
 
 
 def evidence(code, quote, now, search=news):
@@ -124,6 +125,13 @@ def render(state):
     return ''.join(parts)
 
 
+def configured_model():
+    model=os.getenv('TOKENPLAN_MODEL','').strip() or DEFAULT_MODEL
+    if not os.getenv('TOKENPLAN_API_KEY') or os.getenv('TOKENPLAN_AUTOMATION')!='allowed':
+        return ''
+    return model if re.fullmatch(r'[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)?',model) and len(model)<=100 else ''
+
+
 def main(folder):
     now=int(time.time())
     checkpoint=json.loads((folder/'account.json').read_text())
@@ -131,10 +139,7 @@ def main(folder):
         return
     path=folder/'public-research.json'
     state=json.loads(path.read_text()) if path.exists() else {}
-    model=os.getenv('TOKENPLAN_MODEL','').strip()
-    if not (os.getenv('TOKENPLAN_API_KEY') and os.getenv('TOKENPLAN_AUTOMATION')=='allowed'
-            and re.fullmatch(r'[a-zA-Z0-9_.-]{1,70}',model)):
-        model=''
+    model=configured_model()
     quotes,_=snapshot()
     book=dict(checkpoint['book'],views=checkpoint.get('views',{}))
     refresh(state,book,quotes,int(time.time()),model)
