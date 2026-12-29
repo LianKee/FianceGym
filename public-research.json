@@ -5,6 +5,7 @@
     "MSFT",
     "VOO",
     "00700",
+    "510300",
     "510300"
   ],
   "cards": {
@@ -242,6 +243,14 @@
       "time": 1798544009,
       "code": "510300",
       "ok": false
+    },
+    {
+      "time": 1798544123,
+      "code": "510300",
+      "ok": false,
+      "prompt_tokens": 289,
+      "completion_tokens": 238,
+      "total_tokens": 527
     }
   ]
 }
