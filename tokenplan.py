@@ -61,7 +61,7 @@ def payload(public,model):
                '仅当只有一条行情数据时 refs 填 [1]，有财务或持仓数据时 refs 必须包含 2。'
                '{"view":"存疑","thesis":"持有逻辑","risk":"反面证据","trigger":"验证条件",'
                '"gap":"资料缺口","refs":[1]}')
-    return dict(model=model,stream=False,max_tokens=2400,messages=[
+    return dict(model=model,stream=False,max_tokens=4096,messages=[
         dict(role='system',content=prompt),
         dict(role='user',content=json.dumps(public,ensure_ascii=False))])
 
