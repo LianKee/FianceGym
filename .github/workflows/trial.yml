@@ -1,0 +1,46 @@
+name: FianceGym trial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/trial.yml']
+  schedule:
+    - cron: '17 1,9,13 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: private-paper-account
+  cancel-in-progress: false
+jobs:
+  daily:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: paper-state
+          path: account
+      - name: Evaluate the portfolio
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_ROOT: ${{ secrets.NOTION_ROOT }}
+        run: |
+          if [[ -z "$NOTION_TOKEN" || -z "$NOTION_ROOT" ]]; then
+            echo "::warning::Notion secrets missing. Observation only."
+          fi
+          python3 -B trial.py account
+      - name: Save private checkpoint
+        working-directory: account
+        run: |
+          git add -- account.json README.md
+          if git diff --cached --quiet; then
+            echo "No change or trial expired."
+            exit 0
+          fi
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Update paper portfolio"
+          git push origin HEAD:paper-state
+          cat README.md >> "$GITHUB_STEP_SUMMARY"
