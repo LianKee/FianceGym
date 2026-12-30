@@ -1,8 +1,12 @@
+import io
+import json
 import sqlite3
 import unittest
 from datetime import datetime
+from contextlib import redirect_stderr
+from unittest.mock import patch
 from ledger import initial, execute, update
-from market import parse, rates
+from market import parse, rates, snapshot, UNIVERSE
 
 DAY = 86400
 T = int(datetime.fromisoformat('2026-12-28T21:00:00+00:00').timestamp())
@@ -92,3 +96,43 @@ class MarketTest(unittest.TestCase):
             self.assertEqual(b[k],original[k])
         self.assertEqual(b['fx']['USD'],7.2)
         self.assertEqual(b['rows'][0]['quote']['price'],103)
+
+
+
+class MarketSnapshotTest(unittest.TestCase):
+    def response(self, close):
+        chart = dict(meta=dict(symbol='DRAM',currency='USD',regularMarketPrice=102,
+                               regularMarketTime=T),
+                     timestamp=[T-i*DAY for i in range(20,-1,-1)],
+                     indicators=dict(quote=[dict(close=[100]*20+[close],volume=[20000]*21)]))
+        return io.BytesIO(json.dumps(dict(chart=dict(result=[chart]))).encode())
+
+    def run_snapshot(self, recovered):
+        calls = []
+        def fetch(req, timeout):
+            calls.append(req.full_url)
+            return self.response(102 if recovered and 'range=6mo' in req.full_url else None)
+        with patch('market.UNIVERSE', {'DRAM':UNIVERSE['DRAM']}), patch('market.FX', {}), \
+             patch('market.urlopen', side_effect=fetch), redirect_stderr(io.StringIO()) as log:
+            quotes, errors = snapshot()
+        self.assertEqual(len(calls),3)
+        self.assertIn('query2.finance.yahoo.com',calls[1])
+        self.assertIn('range=6mo',calls[2])
+        self.assertIn('DRAM',log.getvalue())
+        self.assertIn('inconsistent close',log.getvalue())
+        return quotes,errors
+
+    def test_retry_valid_daily_close(self):
+        quotes,errors=self.run_snapshot(True)
+        self.assertEqual(errors,{})
+        self.assertTrue(quotes['DRAM']['complete'])
+        self.assertEqual(quotes['DRAM']['price'],102)
+
+    def test_repeated_null_close_stays_unavailable(self):
+        quotes,errors=self.run_snapshot(False)
+        self.assertEqual(quotes,{})
+        self.assertEqual(errors,{'DRAM':'inconsistent close'})
+
+    def test_disagreeing_non_null_close_rejected(self):
+        with self.assertRaisesRegex(ValueError,'inconsistent close'):
+            parse(json.load(self.response(99)),'DRAM','USD',T+3600)

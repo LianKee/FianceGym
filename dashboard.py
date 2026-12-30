@@ -55,18 +55,20 @@ def write_dashboard(folder,book,history,stamp,mode):
     for row in book['rows']:
         code=row['code']
         q=row['quote']
-        price=q['price']
+        price=q.get('price')
         mean=q.get('mean')
-        difference=f'{price/mean-1:+.2%}' if mean else '—'
+        difference=f'{price/mean-1:+.2%}' if price is not None and mean else '—'
         prev=q.get('previous')
-        change=f'{price/prev-1:+.2%}' if prev else '—'
+        change=f'{price/prev-1:+.2%}' if price is not None and prev else '—'
         qty=book['positions'].get(code,{}).get('qty',0)
         view=row['study'].get('result',{}).get('view','待补充')
+        quote_text=f"{price} {row['currency']}　{change}" if price is not None else '行情不可用'
+        quote_time=f"报价时间 {datetime.fromtimestamp(q['stamp'],BJ):%m-%d %H:%M} 北京时间" if 'stamp' in q else '未取得有效报价'
         cards.append(f"""<details><summary><strong>{code}　{escape(NAMES[code])}</strong>
-<span>{price} {row['currency']}　{change}</span><b>{escape(row['action'])}</b></summary>
+<span>{quote_text}</span><b>{escape(row['action'])}</b></summary>
 <p>{escape(row['reason'])}</p>
 <p>当日研究 {escape(view)}　·　持仓 {qty}　·　偏离前 20 日均价 {difference}</p>
-<small>报价时间 {datetime.fromtimestamp(q['stamp'],BJ):%m-%d %H:%M} 北京时间</small></details>""")
+<small>{quote_time}</small></details>""")
     fills=''.join(f"<p>{datetime.fromtimestamp(f['time'],BJ):%m-%d %H:%M}　{f['code']}　{f['qty']} × {f['price']}　成本 {money(f['fee'])}</p>" for f in reversed(book['fills']))
     days=''.join(f"<p>{d}　总资产 {money(v['nav'])}　现金 {money(v['cash'])}</p>" for d,v in reversed(list(history.items())))
     html="""<!doctype html><html lang="zh-CN"><meta charset="utf-8">

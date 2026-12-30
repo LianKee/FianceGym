@@ -5,6 +5,7 @@ from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 import math
 import json
+import sys
 
 BJ = timezone(timedelta(hours=8))
 # ticker, currency, price timezone, close hour, lot, maximum initial allocation
@@ -53,18 +54,34 @@ def parse(data, symbol, currency, now):
     return result
 
 
+def _market_error(exc):
+    # Never print raw response bodies, URL parameters, or unexpected exception text.
+    reason = str(exc) if type(exc) is ValueError else ''
+    if reason in ('symbol or currency mismatch', 'bad tick', 'inconsistent close'):
+        return reason
+    status = getattr(exc, 'code', None)
+    return f'HTTP {status}' if type(status) is int else type(exc).__name__
+
+
 def snapshot():
     quotes, failures = {}, {}
     for key,(symbol,ccy,*_) in {**UNIVERSE,**FX}.items():
-        for host in HOSTS:
+        attempts = [(host, '3mo') for host in HOSTS]
+        for host, duration in attempts:
             url = 'https://'+host+'/v8/finance/chart/'+symbol+'?'+urlencode(
-                dict(interval='1d',range='3mo',events='splits,div'))
+                dict(interval='1d',range=duration,events='splits,div'))
             try:
                 with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=8) as res:
                     quotes[key] = parse(json.load(res),symbol,ccy,datetime.now(timezone.utc).timestamp())
                 break
             except Exception as exc:
-                error = str(getattr(exc,'code',None) or type(exc).__name__)
+                error = _market_error(exc)
+                print(f'Market {key} {host} {duration}: {error}', file=sys.stderr)
+                # Yahoo can temporarily return a null daily close while the
+                # metadata price is present. Retry a different chart range
+                # once, but demand the same independent daily-close check.
+                if error == 'inconsistent close' and len(attempts) == len(HOSTS):
+                    attempts.append((HOSTS[0], '6mo'))
         if key not in quotes:
             failures[key] = error
     return quotes, failures
