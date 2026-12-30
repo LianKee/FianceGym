@@ -10,7 +10,7 @@ from pathlib import Path
 from dashboard import write_dashboard
 from dot import studies
 from ledger import advance
-from market import BJ, snapshot
+from market import BJ, FX, UNIVERSE, snapshot
 from notion_sync import archive, collect
 from research import feed
 
@@ -50,11 +50,16 @@ def cycle(folder, now, data, quotes, errors, *, quotes_only=False):
     b = checkpoint['book']
     if now<=b.get('updated',0):
         return 'duplicate'
-    if errors or not all(c in quotes for c in ('DRAM','MSFT','VOO','00700','510300','USD','HKD','HKDCNY')):
-        raise ValueError('Incomplete market snapshot')
+    expected = set(UNIVERSE) | set(FX)
+    missing = expected.difference(quotes) | expected.intersection(errors)
+    # Treat any failed quote as unavailable, even if a caller supplied a value.
+    quotes = {c:q for c,q in quotes.items() if c in expected and c not in missing}
+    errors = {c:errors.get(c, 'missing quote') for c in missing}
+    degraded = bool(missing)
+    observe_only = quotes_only or degraded
     stamp = datetime.fromtimestamp(now,BJ)
     day = str(stamp.date())
-    if quotes_only:
+    if observe_only:
         data = dict(ready=False, reports=[], assets={}, studies={})
         if checkpoint.get('review_day') == day:
             data['studies'] = {c:dict(result=dict(view=v)) for c,v in checkpoint.get('views',{}).items()}
@@ -62,13 +67,22 @@ def cycle(folder, now, data, quotes, errors, *, quotes_only=False):
         checkpoint['review_day'] = day
         checkpoint['review_time'] = now
         checkpoint['views'] = {c:card['result']['view'] for c,card in data['studies'].items() if 'result' in card}
-    advance(b,quotes,errors,data,now,quotes_only=quotes_only)
+    advance(b,quotes,errors,data,now,quotes_only=observe_only)
+    if degraded:
+        print('Incomplete market snapshot; evaluation paused: '+', '.join(sorted(missing)), file=sys.stderr)
+        for row in b['rows']:
+            if not row['quote']:
+                row.update(action='行情不可用', reason='未取得通过校验的报价，本轮不评估')
+            elif not quotes_only:
+                row.update(action='暂停评估', reason='行情快照不完整，本轮不生成、撤销或确认计划')
     checkpoint['book'] = clean(b)
     checkpoint['history'][day] = dict(nav=b['nav'],cash=b['cash'],fills=len(b['fills']))
     mode = 'Dot 已同步' if data['ready'] else '仅观察 · 缺少 Notion 配置，暂停交易'
-    if quotes_only:
+    if observe_only:
         last = checkpoint.get('review_time')
         mode = '仅刷新行情 · ' + (f"上次评估 {datetime.fromtimestamp(last,BJ):%m-%d %H:%M}" if last else '沿用上次判断')
+    if degraded:
+        mode += ' · 行情缺失：' + '、'.join(sorted(missing)) + ' · 本轮不评估交易'
     write_dashboard(folder,b,checkpoint['history'],stamp,mode)
     lines = ['![FianceGym 模拟账户净值](overview.svg)\n\n[下载交互看板（HTML）](https://github.com/LianKee/FianceGym/raw/refs/heads/paper-state/dashboard.html) · 下载后用浏览器打开，查看该次快照。',f'北京时间 {stamp:%Y-%m-%d %H:%M} · {mode}',
              f"现金 ¥{b['cash']:,.2f} · 总资产 {b['nav'] if b['nav'] else '估值暂停'} · 累计成交 {len(b['fills'])} 笔",
@@ -76,7 +90,8 @@ def cycle(folder, now, data, quotes, errors, *, quotes_only=False):
     for r in b['rows']:
         c=r['code']
         view=r['study'].get('result',{}).get('view','待补充')
-        lines.append(f"{c} | {r['quote']['price']} {r['currency']} | {b['positions'].get(c,{}).get('qty',0)} | {view} | {r['action']} | {r['reason']}")
+        price = f"{r['quote']['price']} {r['currency']}" if r['quote'] else '不可用'
+        lines.append(f"{c} | {price} | {b['positions'].get(c,{}).get('qty',0)} | {view} | {r['action']} | {r['reason']}")
     lines.extend(['','## 最近成交',''])
     for f in reversed(b['fills'][-10:]):
         lines.append(f"- {datetime.fromtimestamp(f['time'],BJ):%m-%d %H:%M} {f['code']} {f['qty']} × {f['price']}，成本 ¥{f['fee']}")
@@ -89,7 +104,7 @@ def cycle(folder, now, data, quotes, errors, *, quotes_only=False):
     tmp = folder/'account.tmp'
     tmp.write_text(json.dumps(checkpoint,ensure_ascii=False,indent=2)+'\n')
     tmp.replace(path)
-    return 'saved'
+    return 'degraded' if degraded else 'saved'
 
 
 def run(folder, *, quotes_only=False):
@@ -111,4 +126,10 @@ if __name__ == '__main__':
             raise ValueError('Unknown mode')
         print(run(Path(sys.argv[1]),quotes_only=bool(sys.argv[2:])))
     except Exception as exc:
-        sys.exit('Trial paused, checkpoint retained: '+type(exc).__name__+' '+str(getattr(exc,'code','')))
+        # Public Actions logs must not leak private Notion payloads or credentials.
+        reason = str(exc) if type(exc) is ValueError else ''
+        if reason not in ('Unknown checkpoint', 'No accessible reports', 'Unknown mode'):
+            reason = ''
+        status = getattr(exc, 'code', None)
+        safe = reason or (f'HTTP {status}' if type(status) is int else '')
+        sys.exit('Trial paused, checkpoint retained: '+type(exc).__name__+' '+safe)
