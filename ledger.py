@@ -2,6 +2,7 @@
 import json
 from datetime import datetime, timedelta
 from market import BJ, UNIVERSE, rates, valid
+from hkex_calendar import HK, session, is_completed_close
 
 
 def initial():
@@ -100,11 +101,18 @@ def advance(b, quotes, failures, feed, now, *, quotes_only=False):
         if pending and now-pending['time'] > 4*86400:
             del b['pending'][code]
             pending = None
-        if not available(code) or not nav:
+        hk_session = session(datetime.fromtimestamp(now, HK).date()) if code == '00700' else None
+        if hk_session == 'unknown':
+            row['reason'] = '港股交易日历未覆盖，暂停评估'
+        elif hk_session == 'closed':
+            row['reason'] = '港股休市，等待下一交易日'
+        elif not available(code) or not nav:
             row['reason'] = '报价或汇率缺失、过期，或持仓需核对拆股'
         elif now-q['stamp']>6*3600:
             row['reason'] = '已过收盘评估窗口，等待下一交易日'
-        elif not q['complete']:
+        elif not q['complete'] or (hk_session and (
+                datetime.fromtimestamp(q['stamp'], HK).date() != datetime.fromtimestamp(now, HK).date()
+                or not is_completed_close(q['stamp'], now))):
             row['reason'] = '等待新收盘数据'
         elif not feed.get('ready'):
             row['reason'] = '等待投研库同步'
