@@ -1,10 +1,6 @@
 {
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "attempts": [
-    "DRAM",
-    "00700",
-    "MSFT",
-    "VOO",
     "DRAM",
     "MSFT",
     "VOO"
@@ -59,54 +55,10 @@
         "focus": "存储供需、头部集中度、互换敞口与周期反转"
       },
       "report": {
-        "thesis": "来源2于2026-09-30披露前三持仓合计73.75%、共21项且年费0.65%，并含总回报互换敞口，故净值对美光、三星、海力士高度敏感；来源1收盘价37.32低于20日均价40.802约8.5%，但价格弱势不能确认存储供需或周期反转，持有逻辑存疑。",
-        "risk": "最强反证是集中度在存储上行周期可放大收益：来源2的73.75%权重及三巨头同跌10%时净值约降7.38%为对称敏感性，若HBM供不应求延续、三大权重股盈利上修，折价可能只是买点而非周期反转。",
-        "trigger": "2027年3月底前，若基金月报显示前三大权重仍不低于70%、总回报互换敞口未降，且美光或三星或海力士季报显示存储均价与毛利率连续两季回升，则推翻存疑；若价格持续低于20日均价且权重股下调指引则强化。",
-        "gap": "仍需一手资料：基金月报的完整持仓、总回报互换对手方与名义敞口、折溢价及资金流；美光、三星、海力士季报中的HBM与DRAM合约价、库存和资本开支。",
-        "view": "存疑",
-        "refs": [
-          1,
-          2
-        ]
-      },
-      "model": "deepseek/deepseek-flash"
-    },
-    "00700": {
-      "public": {
-        "code": "00700",
-        "name": "腾讯控股",
-        "currency": "HKD",
-        "price": 350.6,
-        "mean": 347.11,
-        "session": "未确认收盘",
-        "sources": [
-          {
-            "title": "近 20 个交易日均价与最新报价",
-            "url": "https://finance.yahoo.com/quote/0700.HK/history/",
-            "publisher": "Yahoo Finance",
-            "time": 1798690108
-          },
-          {
-            "url": "https://www.tencent.com/wp-content/uploads/2026/11/E700_3Qresults.pdf",
-            "publisher": "腾讯控股 · 季度业绩公告",
-            "period": "2026-09-30",
-            "facts": [
-              "单季营收 2073.36 亿元人民币，同比 +7.5%",
-              "经营利润 591.47 亿元人民币，同比 -6.9%，经营利润率 28.5%，上年同期 33.0%",
-              "公司披露单季自由现金流 -691.0 亿元人民币",
-              "管理层测算若排除算力采购预付款则为正 169.0 亿元，非实际现金流"
-            ],
-            "title": "财务与持仓数据",
-            "status": "在线提取"
-          }
-        ],
-        "focus": "营收与经营利润率、实际现金流和管理层调整口径的差异"
-      },
-      "report": {
-        "thesis": "来源2显示2026Q3营收2073.36亿元同比+7.5%，但经营利润591.47亿元同比-6.9%、利润率28.5%较33.0%下滑，单季自由现金流-691.0亿元；管理层剔除算力预付款后的+169.0亿元仅为测算而非实际现金流，说明增长未转化为利润和现金。来源1的350.6港元仅为未确认收盘报价，不改变基本面判断。",
-        "risk": "最强反证是算力预付款若属阶段性支出，后续结算回落且AI投入带来收入，现金流可能修复；营收仍增长7.5%，350.6港元略高于20日均值347.11，但报价不构成基本面证据，也未确认收盘。",
-        "trigger": "下一份业绩公告中，若经营利润率≥33%且自由现金流为正，则削弱存疑；若经营利润率<28%且自由现金流<-300亿元，则强化存疑；仅调整后现金流转正不足以推翻当前判断。",
-        "gap": "需查找完整现金流量表、算力采购预付款金额与结算安排、资本开支承诺、分部收入及经营利润明细，以及管理层调整口径与报表口径的调节表；还需确认2026Q3后最新业绩和报价时点。",
+        "thesis": "来源2季末（非实时）披露截至2026-09-30前三持仓占73.75%、共21项且权重含总回报互换；来源1收盘37.32低于20日均价40.802。三巨头同跌10%致净值约降7.38%仅为权重情景假设。高集中叠加互换敞口，若存储周期反转将放大回撤，未来3至12个月持有逻辑证据不足。",
+        "risk": "最强反证是周期上行时集中度反成优势：若AI服务器拉动HBM与DRAM涨价、库存下降，三巨头盈利上修可推动净值超预期；价格低于均值也可能是折价机会。但现有资料缺少一手供需与合约价数据，无法确认这一反证成立。",
+        "trigger": "下一份截至2026-12-31的持仓披露中，若前三权重≤60%且总回报互换名义敞口明确低于20%，可由存疑转支持；若前三≥75%且互换敞口上升或对手方集中，则转反对。复查期限2027-03-31。",
+        "gap": "需查基金全持仓、总回报互换名义额与对手方、AUM及折溢价；并核对美光、三星、SK海力士财报中的DRAM与HBM出货、库存、资本开支和合约价，以确认供需周期及权重重复暴露。",
         "view": "存疑",
         "refs": [
           1,
@@ -148,31 +100,31 @@
             "status": "存档数据，未确认最新披露"
           },
           {
-            "title": "This Mag 7 Dividend Stock Whipsawed in 2026. How to Play It in 2027.",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/mag-7-dividend-stock-whipsawed-003003373.html",
-            "publisher": "Barchart",
-            "time": 1798763403
+            "title": "“Big Short” Steve Eisman Warned CoreWeave Could Go Bankrupt—Brad Gerstner Just Called It “Too Cheap to Ignore”",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/big-short-steve-eisman-warned-152825950.html",
+            "publisher": "24/7 Wall St.",
+            "time": 1798817305
           },
           {
-            "title": "Foxit Provides Notice of Coordinated Cyberattack Affecting Foxit Systems",
-            "url": "https://finance.yahoo.com/technology/ai/articles/foxit-provides-notice-coordinated-cyberattack-234500187.html",
-            "publisher": "Business Wire",
-            "time": 1798760700
+            "title": "A Congressman on the Panel Investigating Nvidia Just Sold Nvidia Stock",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/congressman-panel-investigating-nvidia-just-142247904.html",
+            "publisher": "24/7 Wall St.",
+            "time": 1798813367
           },
           {
-            "title": "Microsoft (MSFT) Declines More Than Market: Some Information for Investors",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-declines-more-market-214503765.html",
-            "publisher": "Zacks",
-            "time": 1798753503
+            "title": "Amazon Was the Only Hyperscaler Stock to Beat the Nasdaq-100 in 2026",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-only-hyperscaler-stock-beat-141237164.html",
+            "publisher": "24/7 Wall St.",
+            "time": 1798812757
           }
         ],
         "focus": "资本开支和盈利增速差、现金转化、估值。复查时用下一期财年累计同比基准，禁止混用单季和累计数据"
       },
       "report": {
-        "thesis": "来源2显示2026年7-9月营收922.8亿美元同比增18.8%、净利增32.0%，但同期购建支出393.7亿同比增103.0%，自由现金流186.3亿低于上年256.6亿；利润高增与现金转化背离，需辨明资本开支是抢占AI算力护城河的前置投入，还是将持续侵蚀自由现金流的利润稀释。",
-        "risk": "最强反证是资本开支翻倍若属提前锁定AI产能，折旧摊薄后规模效应兑现，则当前现金转化下滑是主动投入而非恶化；反之若折旧抬升使净利率自41.2%回落，报表事实中的23.9倍为按取样价与估算EPS推算的滚动估值，并非实时，且距便宜尚有距离。",
-        "trigger": "下一份10-Q须用累计口径2026-07-01至12-31：若累计自由现金流低于315.45亿美元基准且购建支出同比仍超60%，则下调至反对；若累计自由现金流不低于315.45亿且支出同比低于30%，则上调至支持。",
-        "gap": "需查最新10-Q原文：年度资本开支指引、AI相关折旧摊销、智能云分部增速与管理层对现金流节奏的表述；并确认来源2的2026-09-30数据是否为最新披露。来源3至5仅有标题无正文，不能作为基本面依据。",
+        "thesis": "报表事实：2026年7-9月营收同比增18.8%但资本开支增103%，经营现金流580亿美元而自由现金流仅186.3亿、同比少70.3亿，盈利未转化为现金。按报价457.31和估算EPS 19.15得23.9倍市盈率，但数据存档且未确认最新，估值支撑需折扣。",
+        "risk": "最强反证是AI云需求旺盛使资本开支成为未来收入前置投入，净利率41.2%的估算口径仍高，若后续收入加速且折旧被消化，现金转化担忧会显得过早。",
+        "trigger": "下一份10-Q核查2026年7-12月累计：若自由现金流高于315.45亿美元且资本开支低于739.1亿美元，即较上年同期492.70亿增不足50%，则推翻现金转化恶化判断；期限2027年2月15日前。",
+        "gap": "需查阅SEC 10-Q原文的分部收入、资本开支构成、折旧与产能指引，并确认期次和是否重述；新闻标题仅为未经核实线索，不能替代一手披露。",
         "view": "存疑",
         "refs": [
           1,
@@ -210,6 +162,12 @@
             "status": "在线提取"
           },
           {
+            "title": "Warren Buffett’s Simple Investing Bet Returned 125.8%. 1 of Wall Street’s Handpicked Funds Managed Just 2.8%",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-simple-investing-bet-140316463.html",
+            "publisher": "24/7 Wall St.",
+            "time": 1798812196
+          },
+          {
             "title": "Your S&P 500 Index Fund Doesn't Own SpaceX or Anthropic. Here's My Estimate of the Cost So Far on Every $10,000.",
             "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-index-fund-doesnt-225301108.html",
             "publisher": "Motley Fool",
@@ -220,21 +178,15 @@
             "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-isnt-passive-most-135502211.html",
             "publisher": "Motley Fool",
             "time": 1798725302
-          },
-          {
-            "title": "Schwab's Dividend ETF Is Beating the S&P 500 by Its Widest Annual Margin Ever. Here's Which One I Expect to Win in 2027.",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/schwabs-dividend-etf-beating-p-052401899.html",
-            "publisher": "Motley Fool",
-            "time": 1798694641
           }
         ],
         "focus": "头部集中度、组合估值、与单持微软的潜在重叠"
       },
       "report": {
-        "thesis": "来源2披露期2026-09-30：前三21.6%、前十40.6%，市盈率24.7倍，费率0.03%；来源1收盘665.01美元，略高于20日均值664.45美元。情景假设前三同跌10%可拖累净值2.16%。集中与估值提高回撤敏感，单持微软时5.8%权重重叠。缺实时估值和盈利增速，未来3至12个月存疑。",
-        "risk": "最强反证：披露权重和市盈率是2026-09-30静态值，非当前；指数盈利增长可消化估值，头部权重集中于盈利龙头，集中也可能是收益来源。来源1价格仅略高于20日均值，未显示趋势恶化；若盈利上修，存疑判断可能偏保守。",
-        "trigger": "下一份基金季报或半年报：若前十权重≤35%且组合市盈率≤20倍，集中与估值担忧被推翻；若前十≥45%或组合市盈率≥28倍，风险强化；并跟踪微软权重是否≥8%。期限为未来两份定期报告内。",
-        "gap": "需查Vanguard最新月报或季报的实时权重、当前组合市盈率、指数前瞻每股盈利、资金流与跟踪误差，以及投资者单持微软的仓位和总组合权重；所给媒体仅有标题无正文，不能验证其被动与集中度说法。",
+        "thesis": "2026-09-30披露：前三合计21.6%且微软占5.8%、前十40.6%，若另单持微软会叠加龙头敞口并放大共同回撤；组合市盈率24.7倍、市净率5.3倍仅属披露时点值。报价665.01与20日均价664.45只是价格数据，不能确认当前估值，3至12个月逻辑因此存疑。",
+        "risk": "0.03%低费率与指数盈利增长可能支撑配置；头部集中或由盈利驱动而非泡沫，盈利上修可消化24.7倍披露市盈率。报价与均价接近也不证明边际走弱；缺乏当前估值使反对依据不足。",
+        "trigger": "下一份Vanguard季度持仓披露（2026-12-31口径）若前十≥45%、微软≥7%且组合市盈率≥24倍，则转向反对；若前十≤35%且组合市盈率≤20倍，则转向支持。",
+        "gap": "需查Vanguard官方最新月报或年报的当前权重、组合市盈率、市净率与资金流，以及指数编制规则；还需取得个人微软持仓比例以量化重叠，不能依赖媒体标题。",
         "view": "存疑",
         "refs": [
           1,
@@ -245,9 +197,9 @@
     }
   },
   "last": {
-    "DRAM": "2027-01-01",
-    "MSFT": "2027-01-01",
-    "VOO": "2027-01-01",
+    "DRAM": "2027-01-02",
+    "MSFT": "2027-01-02",
+    "VOO": "2027-01-02",
     "00700": "2027-01-01",
     "510300": "2026-12-31"
   },
@@ -529,6 +481,30 @@
       "prompt_tokens": 884,
       "completion_tokens": 3414,
       "total_tokens": 4298
+    },
+    {
+      "time": 1798824571,
+      "code": "DRAM",
+      "ok": true,
+      "prompt_tokens": 847,
+      "completion_tokens": 2028,
+      "total_tokens": 2875
+    },
+    {
+      "time": 1798824571,
+      "code": "MSFT",
+      "ok": true,
+      "prompt_tokens": 1012,
+      "completion_tokens": 2006,
+      "total_tokens": 3018
+    },
+    {
+      "time": 1798824571,
+      "code": "VOO",
+      "ok": true,
+      "prompt_tokens": 885,
+      "completion_tokens": 1528,
+      "total_tokens": 2413
     }
   ]
 }
