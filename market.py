@@ -6,6 +6,7 @@ from urllib.parse import urlencode
 import math
 import json
 import sys
+from hkex_calendar import is_completed_close
 
 BJ = timezone(timedelta(hours=8))
 # ticker, currency, price timezone, close hour, lot, maximum initial allocation
@@ -39,7 +40,8 @@ def parse(data, symbol, currency, now):
     local = datetime.fromtimestamp(stamp,ZoneInfo(tz))
     close = local.replace(hour=hour,minute=0,second=0,microsecond=0)
     # Only assess completed sessions, allowing a reporting lag.
-    complete = abs(stamp-close.timestamp()) <= 15*60 and now >= close.timestamp()+1800
+    complete = (is_completed_close(stamp, now) if tz == 'Asia/Hong_Kong' else
+                abs(stamp-close.timestamp()) <= 15*60 and now >= close.timestamp()+1800)
     q = chart['indicators']['quote'][0]
     last_day = datetime.fromtimestamp(chart['timestamp'][-1], ZoneInfo(tz)).date()
     if complete and (last_day != local.date() or not valid(q['close'][-1])
