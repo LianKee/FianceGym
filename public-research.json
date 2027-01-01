@@ -4,6 +4,9 @@
     "DRAM",
     "00700",
     "MSFT",
+    "VOO",
+    "DRAM",
+    "MSFT",
     "VOO"
   ],
   "cards": {
@@ -12,15 +15,15 @@
         "code": "DRAM",
         "name": "Roundhill Memory ETF",
         "currency": "USD",
-        "price": 37.215,
+        "price": 37.32,
         "mean": 40.802,
-        "session": "未确认收盘",
+        "session": "收盘",
         "sources": [
           {
             "title": "近 20 个交易日均价与最新报价",
             "url": "https://finance.yahoo.com/quote/DRAM/history/",
             "publisher": "Yahoo Finance",
-            "time": 1798737352
+            "time": 1798750800
           },
           {
             "url": "https://www.roundhillinvestments.com/assets/pdfs/DRAM_Factsheet.pdf",
@@ -56,10 +59,10 @@
         "focus": "存储供需、头部集中度、互换敞口与周期反转"
       },
       "report": {
-        "thesis": "来源1报价37.215低于20日均价40.802，仅为价格且收盘未确认；来源2截至2026-09-30前三持仓合计73.75%，估算三者同跌10%时净值降7.38%，显示存储周期反转会经高集中度放大，另有总回报互换敞口，故3至12个月持有逻辑证据不足。",
-        "risk": "最强反证是来源2显示共21项持仓且管理费仅0.65%，并非单一个股；若存储景气延续，头部三股可共同受益，高集中度反成弹性。来源1的折价可能只是短期价格波动，未确认收盘及媒体标题均不能证明基本面转弱。",
-        "trigger": "下一份基金月报或季报（截至2026-12-31，约2027年1月）若前三持仓低于65%或总回报互换敞口明显下降，则集中风险假设被推翻；若仍高于75%且20日均价持续低于40.80，则风险获验证。",
-        "gap": "需查基金招募书和最新月报中的总回报互换对手方、名义敞口、抵押品及净值跟踪偏离，并核对Micron、Samsung、SK hynix最新财报的库存、资本开支和HBM供需；现有媒体标题无可核实正文。",
+        "thesis": "来源2于2026-09-30披露前三持仓合计73.75%、共21项且年费0.65%，并含总回报互换敞口，故净值对美光、三星、海力士高度敏感；来源1收盘价37.32低于20日均价40.802约8.5%，但价格弱势不能确认存储供需或周期反转，持有逻辑存疑。",
+        "risk": "最强反证是集中度在存储上行周期可放大收益：来源2的73.75%权重及三巨头同跌10%时净值约降7.38%为对称敏感性，若HBM供不应求延续、三大权重股盈利上修，折价可能只是买点而非周期反转。",
+        "trigger": "2027年3月底前，若基金月报显示前三大权重仍不低于70%、总回报互换敞口未降，且美光或三星或海力士季报显示存储均价与毛利率连续两季回升，则推翻存疑；若价格持续低于20日均价且权重股下调指引则强化。",
+        "gap": "仍需一手资料：基金月报的完整持仓、总回报互换对手方与名义敞口、折溢价及资金流；美光、三星、海力士季报中的HBM与DRAM合约价、库存和资本开支。",
         "view": "存疑",
         "refs": [
           1,
@@ -117,15 +120,15 @@
         "code": "MSFT",
         "name": "Microsoft",
         "currency": "USD",
-        "price": 454.29,
+        "price": 457.31,
         "mean": 453.243,
-        "session": "未确认收盘",
+        "session": "收盘",
         "sources": [
           {
             "title": "近 20 个交易日均价与最新报价",
             "url": "https://finance.yahoo.com/quote/MSFT/history/",
             "publisher": "Yahoo Finance",
-            "time": 1798737345
+            "time": 1798750801
           },
           {
             "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
@@ -137,7 +140,7 @@
               "同期自由现金流（经营现金流减购建支出）186.3 亿美元，上年同期 256.6 亿美元",
               "近 12 月净利率 41.2%，自由现金流率 17.3%，估算稀释 EPS 19.15 美元",
               "下一期财年累计同比基准 2025-07-01 至 2025-12-31：自由现金流 315.45 亿美元，购建支出 492.70 亿美元",
-              "按取样价与上述 EPS 估算滚动市盈率 23.7 倍"
+              "按取样价与上述 EPS 估算滚动市盈率 23.9 倍"
             ],
             "eps": 19.15,
             "filed": "2026-10-28",
@@ -145,31 +148,31 @@
             "status": "存档数据，未确认最新披露"
           },
           {
-            "title": "Why Amazon.com (AMZN) Remains a Top Conviction Bet in Cloud Computing",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/why-amazon-com-amzn-remains-162453063.html",
-            "publisher": "Insider Monkey",
-            "time": 1798734293
+            "title": "This Mag 7 Dividend Stock Whipsawed in 2026. How to Play It in 2027.",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/mag-7-dividend-stock-whipsawed-003003373.html",
+            "publisher": "Barchart",
+            "time": 1798763403
           },
           {
-            "title": "Montaka Exited Taiwan Semiconductor Manufacturing Company Limited (TSM) Following Strong Gain",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/montaka-exited-taiwan-semiconductor-manufacturing-162231937.html",
-            "publisher": "Insider Monkey",
-            "time": 1798734151
+            "title": "Foxit Provides Notice of Coordinated Cyberattack Affecting Foxit Systems",
+            "url": "https://finance.yahoo.com/technology/ai/articles/foxit-provides-notice-coordinated-cyberattack-234500187.html",
+            "publisher": "Business Wire",
+            "time": 1798760700
           },
           {
-            "title": "What Sent AvePoint Stock Higher?",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/sent-avepoint-stock-higher-155505007.html",
-            "publisher": "Trefis",
-            "time": 1798732505
+            "title": "Microsoft (MSFT) Declines More Than Market: Some Information for Investors",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-declines-more-market-214503765.html",
+            "publisher": "Zacks",
+            "time": 1798753503
           }
         ],
         "focus": "资本开支和盈利增速差、现金转化、估值。复查时用下一期财年累计同比基准，禁止混用单季和累计数据"
       },
       "report": {
-        "thesis": "报表事实：存档披露期2026-09-30的营收922.8亿美元同比+18.8%、净利+32%，但购建支出393.7亿同比+103%，自由现金流186.3亿低于上年256.6亿，现金转化走弱；估算EPS19.15与未确认收盘价454.29对应约23.7倍滚动市盈率，估值非实时，持有逻辑存疑。",
-        "risk": "最强反证是经营现金流580亿仍覆盖资本开支393.7亿，自由现金流保持正186.3亿，净利率41.2%；若AI与云收入加速、资本开支见顶，盈利增长可维持，估值或可消化。但23.7倍市盈率基于存档价与估算EPS，且单季与累计口径不可混用。",
-        "trigger": "下一份10-Q用财年累计口径：2026-07-01至2026-12-31自由现金流若≥315.45亿美元，且购建支出低于739亿美元（较492.70亿基准增不足50%），上调为支持；若自由现金流低于315.45亿且资本开支同比仍近翻倍，下调为反对。",
-        "gap": "需核对原始10-Q及XBRL是否为最新披露，查云与AI分部收入、资本开支指引、折旧摊销、自由现金流定义和稀释股数；并取得已确认收盘价与当前市盈率。来源3至5仅有标题且无正文，不能用于验证基本面。",
+        "thesis": "来源2显示2026年7-9月营收922.8亿美元同比增18.8%、净利增32.0%，但同期购建支出393.7亿同比增103.0%，自由现金流186.3亿低于上年256.6亿；利润高增与现金转化背离，需辨明资本开支是抢占AI算力护城河的前置投入，还是将持续侵蚀自由现金流的利润稀释。",
+        "risk": "最强反证是资本开支翻倍若属提前锁定AI产能，折旧摊薄后规模效应兑现，则当前现金转化下滑是主动投入而非恶化；反之若折旧抬升使净利率自41.2%回落，报表事实中的23.9倍为按取样价与估算EPS推算的滚动估值，并非实时，且距便宜尚有距离。",
+        "trigger": "下一份10-Q须用累计口径2026-07-01至12-31：若累计自由现金流低于315.45亿美元基准且购建支出同比仍超60%，则下调至反对；若累计自由现金流不低于315.45亿且支出同比低于30%，则上调至支持。",
+        "gap": "需查最新10-Q原文：年度资本开支指引、AI相关折旧摊销、智能云分部增速与管理层对现金流节奏的表述；并确认来源2的2026-09-30数据是否为最新披露。来源3至5仅有标题无正文，不能作为基本面依据。",
         "view": "存疑",
         "refs": [
           1,
@@ -183,15 +186,15 @@
         "code": "VOO",
         "name": "Vanguard S&P 500 ETF",
         "currency": "USD",
-        "price": 662.445,
+        "price": 665.01,
         "mean": 664.4505,
-        "session": "未确认收盘",
+        "session": "收盘",
         "sources": [
           {
             "title": "近 20 个交易日均价与最新报价",
             "url": "https://finance.yahoo.com/quote/VOO/history/",
             "publisher": "Yahoo Finance",
-            "time": 1798737347
+            "time": 1798750800
           },
           {
             "url": "https://fund-docs.vanguard.com/F0968.pdf",
@@ -207,6 +210,12 @@
             "status": "在线提取"
           },
           {
+            "title": "Your S&P 500 Index Fund Doesn't Own SpaceX or Anthropic. Here's My Estimate of the Cost So Far on Every $10,000.",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-index-fund-doesnt-225301108.html",
+            "publisher": "Motley Fool",
+            "time": 1798757581
+          },
+          {
             "title": "The S&P 500 Isn't as Passive as Most Investors Think. Here's What Happens Behind the Scenes.",
             "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-isnt-passive-most-135502211.html",
             "publisher": "Motley Fool",
@@ -217,21 +226,15 @@
             "url": "https://finance.yahoo.com/markets/stocks/articles/schwabs-dividend-etf-beating-p-052401899.html",
             "publisher": "Motley Fool",
             "time": 1798694641
-          },
-          {
-            "title": "Jim Cramer Has Been Picking Stocks for Decades but Says Your First $10,000 Belongs in an Index Fund",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-picking-stocks-decades-000719157.html",
-            "publisher": "24/7 Wall St.",
-            "time": 1798675639
           }
         ],
         "focus": "头部集中度、组合估值、与单持微软的潜在重叠"
       },
       "report": {
-        "thesis": "2026-09-30披露前三持仓21.60%、前十40.6%，微软5.8%；若头部回撤10%，仅前三按权重可拖累净值约2.16%。组合PE24.7倍、PB5.3倍仅为披露期数据，最新价662.445低于20日均价664.4505但收盘未确认，未来3至12个月持有逻辑存疑。",
-        "risk": "龙头集中也可能伴随盈利优势，年费率仅0.03%；若盈利增长持续消化估值，集中未必构成风险。媒体标题涉及被动机制与股息跑赢，但无正文不能证实，价格低于均价约0.3%也不足以反证基本面。",
-        "trigger": "下一份季报2026-12-31披露期若前十权重低于35%或微软低于4%，集中度担忧被推翻；若前十升至45%以上且微软升至7%以上，则强化存疑。估值须用新披露期数据复核。",
-        "gap": "需查Vanguard最新季报或月报的实时持仓权重、组合盈利与估值口径、微软直接持仓与VOO穿透重叠比例；还需已确认收盘价及指数成分调整和资金流数据，不能以媒体标题替代。",
+        "thesis": "来源2披露期2026-09-30：前三21.6%、前十40.6%，市盈率24.7倍，费率0.03%；来源1收盘665.01美元，略高于20日均值664.45美元。情景假设前三同跌10%可拖累净值2.16%。集中与估值提高回撤敏感，单持微软时5.8%权重重叠。缺实时估值和盈利增速，未来3至12个月存疑。",
+        "risk": "最强反证：披露权重和市盈率是2026-09-30静态值，非当前；指数盈利增长可消化估值，头部权重集中于盈利龙头，集中也可能是收益来源。来源1价格仅略高于20日均值，未显示趋势恶化；若盈利上修，存疑判断可能偏保守。",
+        "trigger": "下一份基金季报或半年报：若前十权重≤35%且组合市盈率≤20倍，集中与估值担忧被推翻；若前十≥45%或组合市盈率≥28倍，风险强化；并跟踪微软权重是否≥8%。期限为未来两份定期报告内。",
+        "gap": "需查Vanguard最新月报或季报的实时权重、当前组合市盈率、指数前瞻每股盈利、资金流与跟踪误差，以及投资者单持微软的仓位和总组合权重；所给媒体仅有标题无正文，不能验证其被动与集中度说法。",
         "view": "存疑",
         "refs": [
           1,
@@ -502,6 +505,30 @@
       "prompt_tokens": 884,
       "completion_tokens": 1427,
       "total_tokens": 2311
+    },
+    {
+      "time": 1798792029,
+      "code": "DRAM",
+      "ok": true,
+      "prompt_tokens": 847,
+      "completion_tokens": 1643,
+      "total_tokens": 2490
+    },
+    {
+      "time": 1798792029,
+      "code": "MSFT",
+      "ok": true,
+      "prompt_tokens": 990,
+      "completion_tokens": 1324,
+      "total_tokens": 2314
+    },
+    {
+      "time": 1798792029,
+      "code": "VOO",
+      "ok": true,
+      "prompt_tokens": 884,
+      "completion_tokens": 3414,
+      "total_tokens": 4298
     }
   ]
 }
