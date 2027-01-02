@@ -5,11 +5,11 @@
     "cash": 500000,
     "peak": 500000,
     "positions": {},
-    "updated": 1798852638,
+    "updated": 1798876056,
     "nav": 500000,
     "fx": {
       "CNY": 1,
-      "USD": 6.6543
+      "USD": 6.665
     },
     "pending": {},
     "fills": [],
